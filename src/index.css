@@ -1,0 +1,150 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Outfit", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Fraunces", ui-serif, Georgia, serif;
+  --font-reading: "Literata", ui-serif, Georgia, serif;
+  --color-paper: #f4f5f8;
+  --color-ink: #161a23;
+  --color-flow: #5146e5;
+  --color-flow-deep: #332c8a;
+  --color-good: #0e9f6e;
+  --color-warn: #d4880f;
+  --color-bad: #e06a5c;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  background:
+    radial-gradient(900px 420px at 100% -10%, rgba(81, 70, 229, 0.08), transparent 55%),
+    radial-gradient(700px 380px at -10% 110%, rgba(224, 106, 92, 0.08), transparent 50%),
+    var(--color-paper);
+  color: var(--color-ink);
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background: #ddd9ff;
+}
+
+button,
+input,
+textarea {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-flow);
+  outline-offset: 2px;
+}
+
+.rise {
+  animation: rise 0.45s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.deck-scene {
+  perspective: 1400px;
+}
+
+.deck-card {
+  position: relative;
+  height: 100%;
+  transform-style: preserve-3d;
+  transition: transform 0.7s cubic-bezier(0.2, 0.75, 0.2, 1);
+}
+
+.deck-card.is-flipped {
+  transform: rotateY(180deg);
+}
+
+.deck-face {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.deck-face.back {
+  transform: rotateY(180deg);
+}
+
+.notebook {
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent 0,
+    transparent 31px,
+    #e6e8ef 31px,
+    #e6e8ef 32px
+  );
+  background-attachment: local;
+  line-height: 32px;
+}
+
+.meter > span {
+  transition: width 0.45s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.answer-pop {
+  animation: pop 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+@keyframes pop {
+  0% {
+    transform: scale(0.98);
+  }
+  50% {
+    transform: scale(1.015);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+.press {
+  transition: transform 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
+}
+
+.press:hover {
+  transform: translateY(-1px);
+}
+
+.press:active {
+  transform: translateY(0) scale(0.98);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rise,
+  .answer-pop,
+  .deck-card,
+  .meter > span,
+  .press {
+    animation: none;
+    transition: none;
+  }
+}
